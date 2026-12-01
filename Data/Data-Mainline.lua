@@ -36,16 +36,12 @@ if not Client.isRetail then
 end
 
 local BZ = Atlas_GetLocaleLibBabble("LibBabble-SubZone-3.0")
-local BF = Atlas_GetLocaleLibBabble("LibBabble-Faction-3.0")
 local L = LibStub("AceLocale-3.0"):GetLocale(private.addon_name)
 local ALC = LibStub("AceLocale-3.0"):GetLocale("Atlas")
 
 local data = {}
 private.data = data
 
-local function sBF(key)
-	return BF[key] and BF[key] or key
-end
 
 local constants = Atlas.constants
 local labelcolors = constants.colors.labels
@@ -79,6 +75,10 @@ end
 
 local function getClassName(class)
 	return Atlas_GetClassName(class)
+end
+
+local function getFactionName(factionName, factionID)
+	return Atlas:GetFactionName(factionName, factionID)
 end
 
 -- local constants for easier access
@@ -173,24 +173,24 @@ data.maps = {
 		WorldMapID = 619,
 		LargeMap = "OR_BrokenIsles",
 		ALModule = "Atlas_Legion",
-		{ WHIT.." 1) "..getBossName("Calamir", 1774)..ORNG..L_PAREN..sBF("Court of Farondis")..R_PAREN, 1774 },		-- (Azsuna)
-		{ WHIT.." 2) "..getBossName("Withered J'im", 1796)..ORNG..L_PAREN..sBF("The Wardens")..R_PAREN, 1796 },		-- (Azsuna)
-		{ WHIT.." 3) "..getBossName("Levantus", 1769)..ORNG..L_PAREN..sBF("Court of Farondis")..R_PAREN, 1769 },	-- (Azsuna)
+		{ WHIT.." 1) "..getBossName("Calamir", 1774)..ORNG..L_PAREN..getFactionName("Court of Farondis", 1900)..R_PAREN, 1774 },		-- (Azsuna)
+		{ WHIT.." 2) "..getBossName("Withered J'im", 1796)..ORNG..L_PAREN..getFactionName("The Wardens", 1894)..R_PAREN, 1796 },		-- (Azsuna)
+		{ WHIT.." 3) "..getBossName("Levantus", 1769)..ORNG..L_PAREN..getFactionName("Court of Farondis", 1900)..R_PAREN, 1769 },	-- (Azsuna)
 		{ WHIT.." 4) "..getBossName("Humongris", 1770), 1770 },				-- (Val'sharah)
 		{ WHIT.." 5) "..getBossName("Shar'thos", 1763), 1763 },				-- (Val'sharah)
 		{ WHIT.." 6) "..getBossName("Drugon the Frostblood", 1789), 1789 },		-- (Highmountain)
-		{ WHIT.." 7) "..getBossName("Flotsam", 1795)..ORNG..L_PAREN..sBF("Highmountain Tribe")..R_PAREN, 1795 },	-- (Highmountain)
-		{ WHIT.." 8) "..getBossName("Ana-Mouz", 1790)..ORNG..L_PAREN..sBF("The Nightfallen")..R_PAREN, 1790 },		-- (Stormheim)
+		{ WHIT.." 7) "..getBossName("Flotsam", 1795)..ORNG..L_PAREN..getFactionName("Highmountain Tribe", 1828)..R_PAREN, 1795 },	-- (Highmountain)
+		{ WHIT.." 8) "..getBossName("Ana-Mouz", 1790)..ORNG..L_PAREN..getFactionName("The Nightfallen", 1859)..R_PAREN, 1790 },		-- (Stormheim)
 		{ WHIT.." 9) "..getBossName("The Soultakers", 1756), 1756 },			-- (Stormheim)
 		{ INDENT..WHIT..getBossName("Soultrapper Mevra", 1756, 1), 1756 },
 		{ INDENT..WHIT..getBossName("Captain Hring", 1756, 2), 1756 },
 		{ INDENT..WHIT..getBossName("Reaver Jdorn", 1756, 3), 1756 },
 		{ WHIT.."10) "..getBossName("Nithogg", 1749), 1749 },				-- (Stormheim)
 		{ WHIT.."11) "..getBossName("Na'zak the Fiend", 1783), 1783 },			-- (Suramar)
-		{ WHIT.."12) "..getBossName("Brutallus", 1883)..ORNG..L_PAREN..sBF("Armies of Legionfall")..R_PAREN, 1883 },
-		{ WHIT.."13) "..getBossName("Malificus", 1884)..ORNG..L_PAREN..sBF("Armies of Legionfall")..R_PAREN, 1884 },
-		{ WHIT.."14) "..getBossName("Si'vash", 1885)..ORNG..L_PAREN..sBF("Armies of Legionfall")..R_PAREN, 1885 },
-		{ WHIT.."15) "..getBossName("Apocron", 1956)..ORNG..L_PAREN..sBF("Armies of Legionfall")..R_PAREN, 1956 },
+		{ WHIT.."12) "..getBossName("Brutallus", 1883)..ORNG..L_PAREN..getFactionName("Armies of Legionfall", 2045)..R_PAREN, 1883 },
+		{ WHIT.."13) "..getBossName("Malificus", 1884)..ORNG..L_PAREN..getFactionName("Armies of Legionfall", 2045)..R_PAREN, 1884 },
+		{ WHIT.."14) "..getBossName("Si'vash", 1885)..ORNG..L_PAREN..getFactionName("Armies of Legionfall", 2045)..R_PAREN, 1885 },
+		{ WHIT.."15) "..getBossName("Apocron", 1956)..ORNG..L_PAREN..getFactionName("Armies of Legionfall", 2045)..R_PAREN, 1956 },
 		{ "" },
 		{ LBLU..ACHIEVEMENTS..COLON },
 		{ "Unleashed Monstrosities", "ac=11160" },
@@ -207,7 +207,7 @@ data.maps = {
 		ALModule = "Atlas_Legion",
 		{ WHIT.."12) "..getBossName("Brutallus", 1883), 1883 },
 		{ WHIT.."13) "..getBossName("Malificus", 1884), 1884 },
-		{ INDENT..ORNG..L_PAREN..sBF("Armies of Legionfall")..R_PAREN },
+		{ INDENT..ORNG..L_PAREN..getFactionName("Armies of Legionfall", 2045)..R_PAREN },
 		{ WHIT.."14) "..getBossName("Si'vash", 1885), 1885 },
 		{ WHIT.."15) "..getBossName("Apocron", 1956), 1956 },
 		{ "" },
@@ -252,7 +252,7 @@ data.maps = {
 		{ WHIT..INDENT..getBossName("Galleon", 725, 1), 725 },
 		{ WHIT..INDENT..getBossName("Chief Salyis", 725, 2), 725 },
 		{ WHIT.." 5) "..getBossName("Ordos, Fire-God of the Yaungol", 861), 861 },
-		{ WHIT.." 6) "..sBF("The August Celestials") },
+		{ WHIT.." 6) "..getFactionName("The August Celestials", 1341) },
 		{ WHIT..INDENT..getBossName("Chi-Ji, The Red Crane", 857), 857 },
 		{ WHIT..INDENT..getBossName("Niuzao, The Black Ox", 859), 859 },
 		{ WHIT..INDENT..getBossName("Xuen, The White Tiger", 860), 860 },
